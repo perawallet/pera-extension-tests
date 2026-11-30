@@ -1,46 +1,46 @@
 *** Settings ***
-Documentation       Extension-launch harness. Hides the Browser-library/Playwright plumbing so
-...                 suite authors write plain keywords on top (the same role the mobile
-...                 common.resource plays for Appium).
+Documentation       Extension-launch harness — the one hard thing, written once. Hides the
+...                 Browser-library/Playwright plumbing so suites use plain keywords on top
+...                 (the role the mobile common.resource plays for Appium).
+...                 Onboarding and import render in expanded.html; the toolbar surface is popup.html.
 Library             Browser    timeout=20s    auto_closing_level=SUITE
 
 
 *** Variables ***
 ${EXT_DIST}         ${EMPTY}
-# Absolute path to the BUILT extension (apps/browser/dist). Set with --variable EXT_DIST:...
+# Absolute path to the BUILT extension (apps/browser/dist). Set: --variable EXT_DIST:...
 
 ${EXTENSION_ID}     ${EMPTY}
-# Pinned via a manifest key in the e2e build (preferred), or resolved at launch.
-# Set with --variable EXTENSION_ID:...
+# Pinned via a `key` in the e2e build's manifest -> deterministic chrome-extension://<id>.
+# (Browser library cannot cleanly read the service-worker URL the TS suite uses, so we pin.)
+# Set: --variable EXTENSION_ID:...
 
 ${HEADLESS}         ${FALSE}
-# MV3 extensions do not load under OLD headless. Headed locally; CI uses --headless=new (see args).
+# MV3 extensions do not load under OLD headless; we pass --headless=new in args for CI.
 
 
 *** Keywords ***
 Launch Extension
-    [Documentation]    Loads the built extension into a fresh persistent context.
-    ...                A fresh context per suite keeps chrome.storage state isolated.
+    [Documentation]    Fresh persistent context with the built extension loaded.
     Should Not Be Empty    ${EXT_DIST}
-    ...    EXT_DIST must point at a built extension dist/ — see README ("The extension build").
+    ...    EXT_DIST must point at a built extension dist/ (see README).
+    Should Not Be Empty    ${EXTENSION_ID}
+    ...    EXTENSION_ID must be set — pin it via a manifest key in the e2e build (see README).
     @{args}=    Create List
     ...    --disable-extensions-except=${EXT_DIST}
     ...    --load-extension=${EXT_DIST}
     ...    --headless=new
     New Persistent Context    userDataDir=${EMPTY}    browser=chromium    headless=${HEADLESS}    args=@{args}
-    # TODO(finalize on first real dist): if EXTENSION_ID is not pinned, resolve it from the
-    # service-worker target here. Pinning via a manifest key in the e2e build is the robust path.
 
-Open Extension Popup
-    [Documentation]    Opens the toolbar popup surface (popup.html) as a page.
-    Should Not Be Empty    ${EXTENSION_ID}
-    ...    EXTENSION_ID is unset — pin it via a manifest key or resolve at launch (see README).
-    New Page    chrome-extension://${EXTENSION_ID}/popup.html
+Open Expanded Page
+    [Documentation]    Onboarding and import run in the expanded tab.
+    New Page    chrome-extension://${EXTENSION_ID}/expanded.html
     Wait For Load State    domcontentloaded
 
-Reset Extension State
-    [Documentation]    Closes the context so the next suite relaunches on a clean profile.
-    Close Context    ALL
+Open Popup Page
+    [Documentation]    The toolbar popup surface.
+    New Page    chrome-extension://${EXTENSION_ID}/popup.html
+    Wait For Load State    domcontentloaded
 
 Close Extension
     Close Browser    ALL
