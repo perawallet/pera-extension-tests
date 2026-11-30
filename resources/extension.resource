@@ -16,10 +16,14 @@ ${EXTENSION_ID}     ${EMPTY}
 # Set: --variable EXTENSION_ID:...
 
 ${HEADLESS}         ${FALSE}
-# Local runs are HEADED (headless=False): the bundled Chromium SIGBUS-crashes under
-# new-headless + swiftshader on macOS, and headed loads MV3 extensions fine.
-# CI (Linux): pass --variable HEADLESS:True — recent Playwright uses new headless, which
-# loads extensions. Do NOT add a --headless flag to args; it conflicts with this control.
+# Local runs are HEADED (headless=False). CI (Linux): pass --variable HEADLESS:True.
+# Do NOT add a --headless flag to args; it conflicts with this control.
+
+${CHROMIUM_PATH}    ${EMPTY}
+# macOS fix: Browser library's bundled Chromium (v141) SIGBUS-crashes decoding the extension
+# icon under macOS 26 (an ImageIO bug). Point this at a newer Chrome-for-Testing to fix it, e.g.
+# ~/Library/Caches/ms-playwright/chromium-1228/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing
+# Leave empty on CI/Linux (the bundled Chromium is fine there).
 
 
 *** Keywords ***
@@ -32,7 +36,12 @@ Launch Extension
     @{args}=    Create List
     ...    --disable-extensions-except=${EXT_DIST}
     ...    --load-extension=${EXT_DIST}
-    New Persistent Context    userDataDir=${EMPTY}    browser=chromium    headless=${HEADLESS}    args=@{args}
+    IF    '${CHROMIUM_PATH}' != '${EMPTY}'
+        New Persistent Context    userDataDir=${EMPTY}    browser=chromium    headless=${HEADLESS}
+        ...    executablePath=${CHROMIUM_PATH}    args=@{args}
+    ELSE
+        New Persistent Context    userDataDir=${EMPTY}    browser=chromium    headless=${HEADLESS}    args=@{args}
+    END
 
 Open Expanded Page
     [Documentation]    Onboarding and import run in the expanded tab.
