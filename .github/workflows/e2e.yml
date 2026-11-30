@@ -1,0 +1,44 @@
+name: e2e
+
+on:
+  push:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 2 * * *" # nightly against the latest build
+
+jobs:
+  robot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Robot + Browser library
+        run: |
+          pip install -r requirements.txt
+          rfbrowser init --skip-browsers || rfbrowser init
+
+      # TODO(wire to the app repo): fetch the built extension dist/.
+      # Option A — download the artifact the app repo's CI publishes (preferred):
+      #   - uses: actions/download-artifact / gh run download, then set EXT_DIST to its path.
+      # Option B — build it here from a pera-react-native checkout:
+      #   pnpm --filter browser bundle:e2e  ->  apps/browser/dist
+      - name: Provide the extension dist
+        run: echo "EXT_DIST and EXTENSION_ID must be set before the run step (see README)."
+
+      - name: Run Robot suites
+        if: ${{ env.EXT_DIST != '' }}
+        run: |
+          robot --variable EXT_DIST:${EXT_DIST} \
+                --variable EXTENSION_ID:${EXTENSION_ID} \
+                --outputdir results suites/
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: robot-report
+          path: results/

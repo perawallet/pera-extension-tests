@@ -1,0 +1,22 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Robot Framework output
+results/
+output.xml
+log.html
+report.html
+/geckodriver-*.log
+
+# Browser library (Playwright browsers + node deps it installs)
+node_modules/
+/Browser/
+
+# The extension under test is built elsewhere and pointed at via EXT_DIST
+dist/
+
+# Local env / secrets (never commit)
+.env
+*.env
