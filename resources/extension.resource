@@ -16,7 +16,10 @@ ${EXTENSION_ID}     ${EMPTY}
 # Set: --variable EXTENSION_ID:...
 
 ${HEADLESS}         ${FALSE}
-# MV3 extensions do not load under OLD headless; we pass --headless=new in args for CI.
+# Local runs are HEADED (headless=False): the bundled Chromium SIGBUS-crashes under
+# new-headless + swiftshader on macOS, and headed loads MV3 extensions fine.
+# CI (Linux): pass --variable HEADLESS:True — recent Playwright uses new headless, which
+# loads extensions. Do NOT add a --headless flag to args; it conflicts with this control.
 
 
 *** Keywords ***
@@ -29,7 +32,6 @@ Launch Extension
     @{args}=    Create List
     ...    --disable-extensions-except=${EXT_DIST}
     ...    --load-extension=${EXT_DIST}
-    ...    --headless=new
     New Persistent Context    userDataDir=${EMPTY}    browser=chromium    headless=${HEADLESS}    args=@{args}
 
 Open Expanded Page
