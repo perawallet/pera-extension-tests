@@ -16,6 +16,8 @@ Status: ✅ written & green · 🟡 written, not yet green (needs dist/installs)
 | Settings | Security(vault) · Notifications · Connections · Currency · Theme · Advanced open | fund-free | ✅ | Wave B — 6/6 GREEN |
 | Accounts | Switcher opens · add-account options · create a 2nd account | fund-free | ✅ | Wave C — 3/3 GREEN |
 | Overview | Receive QR (multichain net-pick) · Assets · History · NFTs tabs | fund-free | ✅ | Wave E — 4/4 GREEN |
+| Contacts | Add-contact form fields · add contact → appears in list | fund-free | ✅ | Wave D — 2/2 GREEN |
+| Security | Delete-all-data returns to onboarding | fund-free | ✅ | Wave G — 1/1 GREEN |
 | Onboarding | Import wallet by mnemonic | P1 | 🟡 | foundation keyword (used by send) |
 | Onboarding | Lock → wrong password errors → unlock | P1 | ⬜ | force-lock needs SW → **pytest hatch** |
 | Swap | Quote → review → (no funds) | P0 | ⬜ | zero coverage today |
