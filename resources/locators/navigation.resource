@@ -20,3 +20,9 @@ ${CONTACTS_LIST_SCREEN}     [data-testid="contacts_list_screen"]
 # A fresh wallet has no contacts -> the list screen renders the empty state instead.
 ${CONTACTS_EMPTY_ADD}       [data-testid="contacts_empty_add_button"]
 ${SWAP_SOURCE_HEADER}       [data-testid="swap_source_account_header"]
+${ONRAMP_SOURCE_CHAIN}      [data-testid="onramp_source_chain_filter"]
+
+# --- Age gate (guards Swap / Fund / Staking) ---
+${AGE_GATE_DECLARATION}     [data-testid="age-gate-declaration"]
+# The Yes/No buttons have no testIDs on web; accept by its label, scoped inside the sheet.
+${AGE_GATE_ACCEPT}          [data-testid="age-gate-declaration"] >> text=I am 18 or older >> nth=0

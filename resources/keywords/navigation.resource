@@ -25,3 +25,21 @@ Open Contacts
     Open Menu Tab
     Click    ${MENU_CONTACTS_BUTTON}
     Wait For Elements State    ${CONTACTS_EMPTY_ADD}    visible    timeout=20s
+
+Accept Age Gate If Present
+    [Documentation]    Swap/Fund/Staking show an age-declaration sheet on a fresh wallet; accept it.
+    ${gated}=    Run Keyword And Return Status
+    ...    Wait For Elements State    ${AGE_GATE_DECLARATION}    visible    timeout=8s
+    IF    ${gated}    Click    ${AGE_GATE_ACCEPT}
+
+Open Swap Tab
+    [Documentation]    Swap tab -> (age gate) -> the swap form.
+    Click    ${TAB_SWAP_BUTTON}
+    Accept Age Gate If Present
+    Wait For Elements State    ${SWAP_SOURCE_HEADER}    visible    timeout=20s
+
+Open Fund Tab
+    [Documentation]    Fund tab -> (age gate) -> the on-ramp screen.
+    Click    ${TAB_FUND_BUTTON}
+    Accept Age Gate If Present
+    Wait For Elements State    ${ONRAMP_SOURCE_CHAIN}    visible    timeout=20s
