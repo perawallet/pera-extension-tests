@@ -6,8 +6,8 @@ Status: ✅ written & green · 🟡 written, not yet green (needs dist/installs)
 
 | Area | Case | Priority | Status | Notes |
 |---|---|---|---|---|
-| Onboarding | Expanded page loads create-password screen | smoke | 🟡 | harness proof |
-| Onboarding | Create new wallet reaches Home | smoke | 🟡 | full first-run happy path |
+| Onboarding | Expanded page loads create-password screen | smoke | ✅ | harness proof — GREEN (macOS headless) |
+| Onboarding | Create new wallet reaches Home | smoke | ✅ | full first-run happy path — GREEN |
 | Send | Review shows entered amount + full recipient | P0 | 🟡 | real-value assert, no funds spent |
 | Send | Send completes and shows success | P0 | ⏭️ | `funded` — spends testnet funds (KQB4→46BWX) |
 | Send | Insufficient balance is blocked | P0 | ⬜ | `send_insufficient_balance` |

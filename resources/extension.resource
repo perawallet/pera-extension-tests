@@ -15,8 +15,11 @@ ${EXTENSION_ID}     ${EMPTY}
 # (Browser library cannot cleanly read the service-worker URL the TS suite uses, so we pin.)
 # Set: --variable EXTENSION_ID:...
 
-${HEADLESS}         ${FALSE}
-# Local runs are HEADED (headless=False). CI (Linux): pass --variable HEADLESS:True.
+${HEADLESS}         ${TRUE}
+# HEADLESS by default — and it MUST stay True on macOS. Headed Chromium SIGBUS-crashes in
+# macOS 26's ImageIO decoding the extension's toolbar icon at launch; headless has no native
+# toolbar, so it never hits that path (and still loads the extension fully). CI (Linux) is
+# headless anyway. Override with --variable HEADLESS:False only to watch, on a non-macOS-26 box.
 # Do NOT add a --headless flag to args; it conflicts with this control.
 
 ${CHROMIUM_PATH}    ${EMPTY}

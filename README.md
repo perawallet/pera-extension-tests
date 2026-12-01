@@ -50,10 +50,21 @@ own TS suite uses. Pass both paths in:
 
 ## Run
 
+**macOS:** do the one-time setup in [docs/MACOS_SETUP.md](docs/MACOS_SETUP.md) first (a Playwright-1.56
+bug crashes Chromium on macOS 26), then just:
+
+```sh
+./scripts/run-local.sh            # suites/smoke — resolves dist, extension ID, Chromium, headless
+./scripts/run-local.sh suites     # everything
+```
+
+Or the raw command (headless is the harness default):
+
 ```sh
 # funded flows also need: set -a; source ../.test-secrets.env
 robot --variable EXT_DIST:/abs/path/to/apps/browser/dist \
       --variable EXTENSION_ID:<pinned-id> \
+      --variable CHROMIUM_PATH:"<Chrome-for-Testing binary>" \
       --variable RECIPIENT_ADDRESS:<46BWX full address> \
       --outputdir results suites/smoke
 ```
