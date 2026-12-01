@@ -12,7 +12,7 @@ Test Tags           settings    fund-free
 Security Settings Opens                 settings_item_security                vault-security-screen
 Notifications Settings Opens            settings_item_notifications           settings_notifications_screen
 Connections Settings Opens              settings_item_connections             connections_settings_screen
-Currency Settings Opens                 settings_item_currency                settings_currency_screen
+Currency Settings Opens                 settings_item_currency                settings_currency_overview_screen
 Theme Settings Opens                    settings_item_theme                   settings_theme_screen
 Advanced Preferences Opens              settings_item_advanced_preferences    settings_advanced_screen
 

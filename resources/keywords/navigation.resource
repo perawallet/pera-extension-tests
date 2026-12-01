@@ -42,4 +42,4 @@ Open Fund Tab
     [Documentation]    Fund tab -> (age gate) -> the on-ramp screen.
     Click    ${TAB_FUND_BUTTON}
     Accept Age Gate If Present
-    Wait For Elements State    ${ONRAMP_SOURCE_CHAIN}    visible    timeout=20s
+    Wait For Elements State    ${ONRAMP_SCREEN}    visible    timeout=20s
