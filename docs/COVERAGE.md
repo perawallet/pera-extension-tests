@@ -14,6 +14,7 @@ Status: ✅ written & green · 🟡 written, not yet green (needs dist/installs)
 | Send | Rejected / discard returns to Home | P0 | ⬜ | `send_discard_sheet` |
 | Navigation | Menu / Settings / Contacts reachable from Home | fund-free | ✅ | Wave A — 3/3 GREEN |
 | Settings | Security(vault) · Notifications · Connections · Currency · Theme · Advanced open | fund-free | ✅ | Wave B — 6/6 GREEN |
+| Accounts | Switcher opens · add-account options · create a 2nd account | fund-free | ✅ | Wave C — 3/3 GREEN |
 | Onboarding | Import wallet by mnemonic | P1 | 🟡 | foundation keyword (used by send) |
 | Onboarding | Lock → wrong password errors → unlock | P1 | ⬜ | force-lock needs SW → **pytest hatch** |
 | Swap | Quote → review → (no funds) | P0 | ⬜ | zero coverage today |

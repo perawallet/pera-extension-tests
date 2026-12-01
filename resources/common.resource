@@ -6,6 +6,7 @@ Resource            extension.resource
 Resource            keywords/wallet.resource
 Resource            keywords/onboarding.resource
 Resource            keywords/navigation.resource
+Resource            keywords/accounts.resource
 Resource            keywords/send.resource
 Resource            ../data/test_data.resource
 
