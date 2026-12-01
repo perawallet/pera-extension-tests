@@ -18,7 +18,8 @@ Status: ✅ written & green · 🟡 written, not yet green (needs dist/installs)
 | Overview | Receive QR (multichain net-pick) · Assets · History · NFTs tabs | fund-free | ✅ | Wave E — 4/4 GREEN |
 | Contacts | Add-contact form fields · add contact → appears in list | fund-free | ✅ | Wave D — 2/2 GREEN |
 | Security | Delete-all-data returns to onboarding | fund-free | ✅ | Wave G — 1/1 GREEN |
-| Features | Swap / Fund entries (past age gate) | fund-free | ⏭️ | Wave F — PARKED: age-gate accept has no testID on web (needs app testID) |
+| Features | Swap/Fund entry + form depth (asset selectors, typed amount) | fund-free | ✅ | Wave F — 5/5 GREEN (via app PR #2742 age-gate testID) |
+| Assets | Add-asset search · manage-assets (sort/hide/remove) | fund-free | ✅ | Wave H — 2/2 GREEN |
 | Onboarding | Import wallet by mnemonic | P1 | 🟡 | foundation keyword (used by send) |
 | Onboarding | Lock → wrong password errors → unlock | P1 | ⬜ | force-lock needs SW → **pytest hatch** |
 | Swap | Quote → review → (no funds) | P0 | ⬜ | zero coverage today |
