@@ -12,6 +12,8 @@ Status: ✅ written & green · 🟡 written, not yet green (needs dist/installs)
 | Send | Send completes and shows success | P0 | ⏭️ | `funded` — spends testnet funds (KQB4→46BWX) |
 | Send | Insufficient balance is blocked | P0 | ⬜ | `send_insufficient_balance` |
 | Send | Rejected / discard returns to Home | P0 | ⬜ | `send_discard_sheet` |
+| Navigation | Menu / Settings / Contacts reachable from Home | fund-free | ✅ | Wave A — 3/3 GREEN |
+| Settings | Security(vault) · Notifications · Connections · Currency · Theme · Advanced open | fund-free | ✅ | Wave B — 6/6 GREEN |
 | Onboarding | Import wallet by mnemonic | P1 | 🟡 | foundation keyword (used by send) |
 | Onboarding | Lock → wrong password errors → unlock | P1 | ⬜ | force-lock needs SW → **pytest hatch** |
 | Swap | Quote → review → (no funds) | P0 | ⬜ | zero coverage today |
