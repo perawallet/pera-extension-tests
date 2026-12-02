@@ -20,3 +20,6 @@ dist/
 # Local env / secrets (never commit)
 .env
 *.env
+
+# stray local run logs (leak absolute paths)
+log/
