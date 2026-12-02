@@ -28,16 +28,10 @@ if [ -z "$CHROMIUM_PATH" ] || [ ! -f "$CHROMIUM_PATH" ]; then
   exit 1
 fi
 
-# The unpacked extension ID is derived from the dist path; resolve it via the app's Playwright,
-# using the full Chrome-for-Testing binary (the headless-shell does not load extensions).
+# The unpacked extension ID is a deterministic hash of the dist's canonical path (scripts/ext_id.py) —
+# no browser launch needed, and identical to the id Chromium assigns when it loads EXT_DIST.
 if [ -z "${EXTENSION_ID:-}" ]; then
-  EXTENSION_ID="$(cd "$EXT_DIST/.." && node --input-type=module -e '
-import { chromium } from "@playwright/test";
-const dist = process.argv[1], exe = process.argv[2];
-const ctx = await chromium.launchPersistentContext("", { executablePath: exe, headless: true, args: ["--disable-extensions-except="+dist, "--load-extension="+dist] });
-let sw = ctx.serviceWorkers()[0] || await ctx.waitForEvent("serviceworker");
-console.log(new URL(sw.url()).host); await ctx.close(); process.exit(0);
-' "$EXT_DIST" "$CHROMIUM_PATH" 2>/dev/null || true)"
+  EXTENSION_ID="$(python3 "$REPO/scripts/ext_id.py" "$EXT_DIST" 2>/dev/null || true)"
 fi
 if [ -z "$EXTENSION_ID" ]; then
   echo "ERROR: could not resolve EXTENSION_ID from $EXT_DIST"

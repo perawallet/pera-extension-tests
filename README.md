@@ -42,11 +42,12 @@ rfbrowser init            # installs the Playwright browsers Browser library dri
 The suite drives a **built** extension, not source:
 
 - **Local:** in a `pera-react-native` checkout, `pnpm --filter browser bundle:e2e` → `apps/browser/dist`.
-- **CI:** download the built artifact the app repo publishes.
+- **CI:** [`.github/workflows/e2e.yml`](.github/workflows/e2e.yml) checks out the app repo and builds it
+  (needs an `APP_REPO_TOKEN` secret), or you can point `EXT_DIST` at a published dist artifact instead.
 
-The **extension ID** is pinned via a `key` in the e2e build's manifest (deterministic
-`chrome-extension://<id>`), because Browser library can't cleanly read the service-worker URL the app's
-own TS suite uses. Pass both paths in:
+The **extension ID** is derived deterministically from the dist's canonical path by
+[`scripts/ext_id.py`](scripts/ext_id.py) — the same hash Chromium uses for an unpacked extension — so no
+manifest `key` and no throwaway browser launch are needed. `run-local.sh` and CI call it automatically.
 
 ## Run
 
@@ -68,6 +69,24 @@ robot --variable EXT_DIST:/abs/path/to/apps/browser/dist \
       --variable RECIPIENT_ADDRESS:<46BWX full address> \
       --outputdir results suites/smoke
 ```
+
+### pytest escape-hatch lane
+
+For the few flows that architecturally need raw Playwright (today: service-worker force-lock → unlock):
+
+```sh
+./scripts/run-pytest.sh           # resolves dist, Chromium, interpreter, plugin flags; runs headless
+```
+
+See [pytest/README.md](pytest/README.md) for the macOS install (`pip install pytest-playwright`) and
+why it needs the full Chrome-for-Testing binary.
+
+## CI
+
+[`.github/workflows/e2e.yml`](.github/workflows/e2e.yml) runs **both lanes** on Linux, headed under
+`xvfb` (the reliable way to load an extension there), on every push and nightly. It builds the dist from
+the app checkout, derives the extension ID with `scripts/ext_id.py`, runs the Robot suites and the
+pytest hatch, and uploads the reports.
 
 ## Guardrails (non-negotiable)
 

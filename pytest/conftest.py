@@ -78,9 +78,15 @@ class Extension:
             pass  # prompt is optional
 
 
+def _headless() -> bool:
+    # Default headless (macOS local). CI runs headed under xvfb — set HEADLESS=false there — because
+    # headless Chromium falls back to chrome-headless-shell, which does not load extensions.
+    return os.environ.get("HEADLESS", "true").strip().lower() not in ("0", "false", "no")
+
+
 @pytest.fixture
 def extension():
-    """A fresh headless extension context per test. Needs EXT_DIST; CHROMIUM_PATH is optional (macOS)."""
+    """A fresh extension context per test. Needs EXT_DIST; CHROMIUM_PATH and HEADLESS are optional."""
     dist = os.environ.get("EXT_DIST")
     assert dist, "EXT_DIST must point at a built extension dist/ (see pytest/README.md)"
     executable_path = os.environ.get("CHROMIUM_PATH") or None
@@ -88,7 +94,7 @@ def extension():
     with sync_playwright() as p:
         context = p.chromium.launch_persistent_context(
             user_data_dir="",
-            headless=True,
+            headless=_headless(),
             executable_path=executable_path,
             args=args,
         )

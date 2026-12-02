@@ -6,39 +6,72 @@ on:
   schedule:
     - cron: "0 2 * * *" # nightly against the latest build
 
+# Extensions load reliably on Linux only in a real (full) Chromium with a display. We run HEADED under
+# xvfb — headless Chromium falls back to chrome-headless-shell, which does not register the service
+# worker, so the extension never loads. (The macOS-local story is the reverse: see docs/HOW_IT_WORKS.md.)
 jobs:
-  robot:
+  e2e:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
+      # --- Provide the built extension dist/ ------------------------------------------------------
+      # The extension is built in the app repo. Build it here from a checkout. Requires a token with
+      # read access to the private app repo, stored as the APP_REPO_TOKEN secret.
+      # (Alternative: download the dist artifact the app repo's own CI publishes, and set EXT_DIST to it.)
+      - name: Check out the app repo
+        uses: actions/checkout@v4
+        with:
+          repository: perawallet/pera-react-native
+          token: ${{ secrets.APP_REPO_TOKEN }}
+          path: app
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: pnpm
+          cache-dependency-path: app/pnpm-lock.yaml
+      - name: Build the extension (e2e bundle)
+        working-directory: app
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm --filter browser bundle:e2e
+      - name: Set EXT_DIST + EXTENSION_ID
+        run: |
+          echo "EXT_DIST=$GITHUB_WORKSPACE/app/apps/browser/dist" >> "$GITHUB_ENV"
+          echo "EXTENSION_ID=$(python3 scripts/ext_id.py "$GITHUB_WORKSPACE/app/apps/browser/dist")" >> "$GITHUB_ENV"
+
+      # --- Python + both test lanes ---------------------------------------------------------------
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
+      - name: System deps (xvfb for headed Chromium)
+        run: sudo apt-get update && sudo apt-get install -y xvfb
       - name: Install Robot + Browser library
         run: |
           pip install -r requirements.txt
-          rfbrowser init --skip-browsers || rfbrowser init
+          rfbrowser init
 
-      # TODO(wire to the app repo): fetch the built extension dist/.
-      # Option A — download the artifact the app repo's CI publishes (preferred):
-      #   - uses: actions/download-artifact / gh run download, then set EXT_DIST to its path.
-      # Option B — build it here from a pera-react-native checkout:
-      #   pnpm --filter browser bundle:e2e  ->  apps/browser/dist
-      - name: Provide the extension dist
-        run: echo "EXT_DIST and EXTENSION_ID must be set before the run step (see README)."
-
-      - name: Run Robot suites
-        if: ${{ env.EXT_DIST != '' }}
+      - name: Robot suites (fund-free)
         run: |
-          robot --variable EXT_DIST:${EXT_DIST} \
-                --variable EXTENSION_ID:${EXTENSION_ID} \
-                --outputdir results suites/
+          xvfb-run -a robot \
+            --variable EXT_DIST:"$EXT_DIST" \
+            --variable EXTENSION_ID:"$EXTENSION_ID" \
+            --variable HEADLESS:False \
+            --exclude funded --exclude ExcludeFromCI \
+            --outputdir results suites/
 
-      - name: Upload report
+      - name: Install pytest hatch deps
+        run: |
+          pip install pytest-playwright
+          playwright install --with-deps chromium
+      - name: Pytest escape-hatch lane
+        run: HEADLESS=false xvfb-run -a pytest -c pytest/pytest.ini pytest/ -v
+
+      - name: Upload reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: robot-report
-          path: results/
+          name: e2e-reports
+          path: |
+            results/
