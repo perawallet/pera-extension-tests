@@ -2,9 +2,13 @@ name: e2e
 
 on:
   push:
+    branches: [main] # a secret (APP_REPO_TOKEN) is used — don't expose it to runs from arbitrary branches
   workflow_dispatch:
   schedule:
     - cron: "0 2 * * *" # nightly against the latest build
+
+permissions:
+  contents: read # least privilege for the workflow's GITHUB_TOKEN
 
 # Extensions load reliably on Linux only in a real (full) Chromium with a display. We run HEADED under
 # xvfb — headless Chromium falls back to chrome-headless-shell, which does not register the service
@@ -25,15 +29,14 @@ jobs:
           repository: perawallet/pera-react-native
           token: ${{ secrets.APP_REPO_TOKEN }}
           path: app
-      - uses: pnpm/action-setup@v4
+          persist-credentials: false # don't leave the cross-repo token in .git/config for later steps
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-          cache: pnpm
-          cache-dependency-path: app/pnpm-lock.yaml
       - name: Build the extension (e2e bundle)
         working-directory: app
         run: |
+          corepack enable # pnpm via Node's built-in corepack — no third-party action to pin
           pnpm install --frozen-lockfile
           pnpm --filter browser bundle:e2e
       - name: Set EXT_DIST + EXTENSION_ID
