@@ -23,19 +23,33 @@ playwright install chromium
 
 ## Run
 
-Point `EXT_DIST` at a built extension `dist/`, then run from the repo root:
-
 ```sh
-export EXT_DIST="$PWD/../pera-react-native/apps/browser/dist"   # adjust to your checkout
-pytest pytest/ -v
+./scripts/run-pytest.sh            # whole lane
+./scripts/run-pytest.sh pytest/test_lock_unlock.py   # one file
 ```
 
-- Runs **headless** (the only reliable mode on macOS 26 — headed Chromium SIGBUS-crashes decoding the
-  extension's toolbar icon; headless has no toolbar). `conftest.py` sets `headless=True`.
+The script resolves `EXT_DIST` (sibling app checkout), `CHROMIUM_PATH`, the right interpreter, and the
+plugin-disable flags, then runs headless under `caffeinate`. What it handles, and why:
+
+- **Headless only** — the one reliable mode on macOS 26 (headed Chromium SIGBUS-crashes decoding the
+  toolbar icon; headless has no toolbar). `conftest.py` sets `headless=True`.
+- **`CHROMIUM_PATH` → full Chrome for Testing, not headless-shell.** With `headless=True`, Playwright
+  defaults to `chrome-headless-shell`, which **does not load extensions** (the SW never registers). The
+  script points `CHROMIUM_PATH` at the newest full `chromium-NNNN` build so the extension loads.
+- **Interpreter**: the `pip install` lands in user-site under **Python 3.9** (`/Applications/Xcode.app/
+  .../python3`), not your shell's `python3`. The script uses it; override with `PYTHON=...`.
+- **Stale global plugins disabled** (`pytest/pytest.ini`): `allure_adaptor` (ancient — crashes
+  collection via a removed hook) and `myplugin` (browserstack-sdk, a mobile-suite plugin).
 - The extension id is resolved from the **service worker** at runtime — no manifest-key pinning needed
-  here (unlike the Robot lane), because this lane can read the SW directly.
-- `CHROMIUM_PATH` is **optional**: leave it unset to use the Chromium `playwright install` fetched; set
-  it only if you need a specific Chrome-for-Testing binary.
+  here (unlike the Robot lane), because this lane reads the SW directly.
+
+Manual equivalent, if you don't use the script:
+
+```sh
+export EXT_DIST="$PWD/../pera-react-native/apps/browser/dist"
+export CHROMIUM_PATH="$HOME/Library/Caches/ms-playwright/chromium-1228/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing"
+/Applications/Xcode.app/Contents/Developer/usr/bin/python3 -m pytest pytest/ -v
+```
 
 ## Cases
 

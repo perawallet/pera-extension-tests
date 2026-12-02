@@ -21,7 +21,7 @@ Status: ✅ written & green · 🟡 written, not yet green (needs dist/installs)
 | Features | Swap/Fund entry + form depth (asset selectors, typed amount) | fund-free | ✅ | Wave F — 5/5 GREEN (via app PR #2742 age-gate testID) |
 | Assets | Add-asset search · manage-assets (sort/hide/remove) | fund-free | ✅ | Wave H — 2/2 GREEN |
 | Onboarding | Import wallet by mnemonic | P1 | 🟡 | foundation keyword (used by send) |
-| Security | Force-lock (SW) → wrong password errors → unlock | P1 | 🟡 | **pytest hatch** written (`pytest/test_lock_unlock.py`); needs `pip install pytest-playwright` to run |
+| Security | Force-lock (SW) → wrong password errors → unlock | P1 | ✅ | **pytest hatch** — GREEN (`./scripts/run-pytest.sh`, 1/1, ~11s); only lane that can drive the service worker |
 | Swap | Quote → review → (no funds) | P0 | ⬜ | zero coverage today |
 | History | Transaction list + detail | P0 | ⬜ | |
 | Assets | Asset detail · hide/remove | P0 | ⬜ | |
