@@ -17,3 +17,9 @@ Open Manage Assets
     Wait For Elements State    ${MANAGE_ASSETS_BUTTON}    visible    timeout=20s
     Click    ${MANAGE_ASSETS_BUTTON}
     Wait For Elements State    ${MANAGE_ASSETS_SORT}    visible    timeout=20s
+
+Open Native Asset Detail
+    [Documentation]    Home -> tap the ALGO (native) row -> the asset detail screen.
+    Wait For Elements State    ${ASSET_DETAIL_NATIVE_ROW}    visible    timeout=20s
+    Click    ${ASSET_DETAIL_NATIVE_ROW}
+    Wait For Elements State    ${ASSET_DETAIL_SCREEN}    visible    timeout=20s

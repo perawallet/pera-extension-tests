@@ -17,3 +17,23 @@ Manage Assets Opens With Sort Hide And Remove
     Open Manage Assets
     Wait For Elements State    ${MANAGE_ASSETS_HIDE_TOKENS}    visible    timeout=20s
     Wait For Elements State    ${MANAGE_ASSETS_REMOVE}         visible    timeout=20s
+
+Asset Detail Shows Holdings And Actions
+    [Documentation]    Wave L — the native asset detail shows its holdings and the send / receive /
+    ...                swap actions. Fund-free (0-balance holdings still render).
+    [Tags]    p0
+    Open Native Asset Detail
+    Wait For Elements State    ${ASSET_DETAIL_HOLDINGS_HEADER}    visible    timeout=20s
+    Wait For Elements State    ${ASSET_DETAIL_HOLDINGS_AMOUNT}    visible    timeout=20s
+    Wait For Elements State    ${ASSET_DETAIL_SEND}       visible    timeout=20s
+    Wait For Elements State    ${ASSET_DETAIL_RECEIVE}    visible    timeout=20s
+    Wait For Elements State    ${ASSET_DETAIL_SWAP}       visible    timeout=20s
+
+Asset Detail Remove Needs An Opted-In ASA
+    [Documentation]    PARKED — hiding/removing an asset applies only to ASAs, and opting into an ASA
+    ...                raises the account's min-balance (a funded, fee-paying transaction). A fresh
+    ...                wallet holds only the native ALGO, which cannot be removed. Needs a funded
+    ...                wallet with an opted-in ASA; then: Manage assets -> remove the ASA ->
+    ...                add_asset_remove_token_sheet -> confirm, or the per-asset hide toggle.
+    [Tags]    p1    funded    robot:skip
+    No Operation

@@ -29,10 +29,16 @@ Status: ✅ written & green · 🟡 written, not yet green (needs dist/installs)
 | Swap | Pay-asset selector lists the holding | P1 | ✅ | Wave J — "from" picker loads own holdings (local, backend-free). |
 | Swap | Source-account selector opens | P1 | ✅ | Wave J — `swap_account_pill` → account sheet. |
 | Swap | Quote → review → confirm (no funds) | P0 | ⏭️ | Wave J parked — NOT a fund limit: the dev dist's swap token-list backend is unreachable (`swap_to_load_error`, 0 rows), so no receive asset/quote. testIDs captured (`swap-button`, `swap-quote-details`, `swap-confirm-*`); needs a reachable or faked swap backend. |
-| History | Transaction list + detail | P0 | ⬜ | |
-| Assets | Asset detail · hide/remove | P0 | ⬜ | |
-| Settings | Node / currency / theme / connections | P1 | ⬜ | breadth |
-| Contacts | Add / edit / view | P1 | ⬜ | |
+| Assets | Asset detail shows holdings + actions | P0 | ✅ | Wave L — native asset detail: holdings header/amount + send/receive/swap actions. Fund-free. |
+| Assets | Asset detail · hide/remove | P0 | ⏭️ | Wave L parked — applies only to ASAs; opting into an ASA raises min-balance (funded tx). Native ALGO can't be removed. Needs a funded wallet with an opted-in ASA. |
+| Contacts | View a contact (detail + actions) | P1 | ✅ | Wave K — tap row → `view_contact_screen` + edit/share. |
+| Contacts | Edit a contact name (persists) | P1 | ✅ | Wave K — real-value: rename reflected on the detail. |
+| Contacts | Delete a contact | P1 | ✅ | Wave K — delete → `contact_delete_confirm_button` → row gone. |
+| Contacts | Search filters the list | P1 | ✅ | Wave K — match keeps the row, non-match hides it. |
+| Settings | Theme selection (single-select state) | P1 | ✅ | Wave M — System default, then Dark/Light each select exactly one radio (dot-count oracle). |
+| Settings | Secondary crypto currency reveals its row | P1 | ✅ | Wave M — toggle reveals `settings_currency_crypto_item`. |
+| Settings | Node / connections breadth | P1 | ⬜ | panels open (Wave B); deeper state has no clean testID hook (theme has the dot oracle; others lack one). |
+| History | Transaction list + detail | P0 | ⏭️ | Wave N parked — doubly blocked: fresh wallet has no txns AND the dev dist's indexer is unreachable (`history_network_unavailable`). Tab + filters are green in Overview (Wave E). Needs funded wallet + reachable indexer. |
 
 **Not in this repo (the app's TS suite owns these):** `window.ethereum`/`window.pera` dApp flows,
 WalletConnect, offscreen document, approval popup-vs-window, service-worker lifecycle.
