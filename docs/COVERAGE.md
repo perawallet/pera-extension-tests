@@ -23,7 +23,12 @@ Status: ✅ written & green · 🟡 written, not yet green (needs dist/installs)
 | Assets | Add-asset search · manage-assets (sort/hide/remove) | fund-free | ✅ | Wave H — 2/2 GREEN |
 | Onboarding | Import wallet by mnemonic | P1 | 🟡 | foundation keyword (used by send) |
 | Security | Force-lock (SW) → wrong password errors → unlock | P1 | ✅ | **pytest hatch** — GREEN (`./scripts/run-pytest.sh`, 1/1, ~11s); only lane that can drive the service worker |
-| Swap | Quote → review → (no funds) | P0 | ⬜ | zero coverage today |
+| Swap | Insufficient balance is flagged | P0 | ✅ | Wave J — fund-free. Over-balance pay amount → `swap_insufficient_balance`. |
+| Swap | Config exposes slippage + balance shortcuts | P0 | ✅ | Wave J — slippage chips 0.5/1/2/5/custom, balance chips 25/50/75/100, local-currency toggle. |
+| Swap | Slippage config applies (preset + custom value) | P0 | ✅ | Wave J — 2 cases; custom slippage is a real-value assert; apply returns to form. |
+| Swap | Pay-asset selector lists the holding | P1 | ✅ | Wave J — "from" picker loads own holdings (local, backend-free). |
+| Swap | Source-account selector opens | P1 | ✅ | Wave J — `swap_account_pill` → account sheet. |
+| Swap | Quote → review → confirm (no funds) | P0 | ⏭️ | Wave J parked — NOT a fund limit: the dev dist's swap token-list backend is unreachable (`swap_to_load_error`, 0 rows), so no receive asset/quote. testIDs captured (`swap-button`, `swap-quote-details`, `swap-confirm-*`); needs a reachable or faked swap backend. |
 | History | Transaction list + detail | P0 | ⬜ | |
 | Assets | Asset detail · hide/remove | P0 | ⬜ | |
 | Settings | Node / currency / theme / connections | P1 | ⬜ | breadth |
