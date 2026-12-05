@@ -28,7 +28,8 @@ Add Another Account
     Dismiss Pin Prompt If Present
 
 Count Accounts
-    [Documentation]    Number of account rows in the switcher.
+    [Documentation]    Number of account rows in the switcher. Leaves the switcher OPEN — callers that
+    ...                need to act on Home afterwards must close it first (the backdrop swallows taps).
     Open Account Switcher
     ${count}=    Get Element Count    ${ACCOUNT_SWITCHER_ROW}
     RETURN    ${count}

@@ -53,3 +53,20 @@ Rename Current Account
     Fill Text    ${RENAME_ACCOUNT_INPUT}    ${name}
     Click        ${RENAME_ACCOUNT_SAVE_BUTTON}
     Wait For Elements State    ${ACCOUNT_SELECTION_BUTTON}    visible    timeout=20s
+
+Remove Current Account
+    [Documentation]    More -> Remove account -> (backup warning) Continue -> Confirm. A freshly created
+    ...                account hasn't been backed up, so the backup warning shows first.
+    Open Account Options
+    Click    ${OPT_REMOVE}
+    # Each sheet animates in; a tap that lands mid-animation is DROPPED and the sheet just sits there
+    # (the account never removes). `stable` alone isn't enough here, so settle briefly before tapping.
+    Wait For Elements State    ${REMOVE_BACKUP_CONTINUE}    stable    timeout=20s
+    Sleep    0.8s
+    Click    ${REMOVE_BACKUP_CONTINUE}
+    Wait For Elements State    ${REMOVE_CONFIRM}    stable    timeout=20s
+    Sleep    0.8s
+    Click    ${REMOVE_CONFIRM}
+    # Confirm registers: the whole sheet stack tears down. Wait for its backdrop to detach.
+    Wait For Elements State    [data-testid="pw-bottom-sheet-backdrop"]    detached    timeout=20s
+    Wait For Elements State    ${ACCOUNT_SCREEN}    visible    timeout=30s

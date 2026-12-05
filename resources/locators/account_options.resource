@@ -13,6 +13,12 @@ ${OPT_REMOVE}                       [data-testid="account_option_remove-account"
 ${OPT_COPY_ALGO}                    [data-testid="account_network_algorand_copy"]
 ${OPT_QR_ALGO}                      [data-testid="account_network_algorand_qr"]
 
+# --- Remove account (backup warning -> confirm). Removing a not-backed-up account warns first. ---
+${REMOVE_BACKUP_CONTINUE}           [data-testid="remove_account_backup_continue_button"]
+${REMOVE_BACKUP_CANCEL}             [data-testid="remove_account_backup_cancel_button"]
+${REMOVE_CONFIRM}                   [data-testid="remove_account_confirm_button"]
+${REMOVE_CANCEL}                    [data-testid="remove_account_cancel_button"]
+
 # --- Vault re-auth (password gate before the passphrase is shown) ---
 ${REAUTH_PASSWORD}                  [data-testid="vault-reauth-password-input"]
 ${REAUTH_CONFIRM}                   [data-testid="vault-reauth-confirm"]

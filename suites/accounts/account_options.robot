@@ -35,3 +35,14 @@ Renaming The Account Persists On Home
     [Tags]    p1
     Rename Current Account    Renamed-Wallet-QA
     Get Text    ${ACCOUNT_SELECTION_BUTTON}    contains    Renamed-Wallet-QA
+
+Removing An Account Drops The Count
+    [Documentation]    Real-value: add a second account (its creation is asserted by Add Another
+    ...                Account), remove the current one, and the switcher is back to a single account.
+    ...                Fund-free — an account is just an address. (Count opens the switcher as the final
+    ...                step, so no on-Home tap follows it to be swallowed by the backdrop.)
+    [Tags]    p0
+    Add Another Account
+    Remove Current Account
+    ${after}=    Count Accounts
+    Should Be Equal As Integers    ${after}    1
