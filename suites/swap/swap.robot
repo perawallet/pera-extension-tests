@@ -64,13 +64,14 @@ Swap Source Account Selector Opens
     Open Swap Source Account Selector
 
 Swap Quote To Confirmation
-    [Documentation]    PARKED — needs a reachable swap token-list / quote backend. On the dev dist the
-    ...                "to" asset list returns swap_to_load_error (zero rows), so no receive asset can
-    ...                be selected and no quote is fetched; the swap-button stays disabled on a zero
-    ...                balance regardless. When a backend (or a deterministic fake) is wired, drive:
-    ...                select receive asset -> Enter Swap Pay Amount -> assert swap-receive-amount and
-    ...                swap-quote-details populate -> open swap-button -> assert the swap-confirm-*
-    ...                rows (rate, min-received, price-impact, fees) with REAL values. Never complete
-    ...                swap-confirm-slide (it executes a real swap).
+    [Documentation]    COVERED in the pytest hatch — pytest/test_swap_quote.py drives the full quote ->
+    ...                review -> confirm flow fund-free and asserts every swap-confirm-* row (rate,
+    ...                min-received, price-impact, network/pera fees) with REAL values, stopping before
+    ...                the slide. It cannot live in the Robot lane: on the dev dist the "to" asset list
+    ...                returns swap_to_load_error (the swap backend is app-integrity-gated -> 403) and
+    ...                the swap-button stays disabled on a zero balance, and only Playwright's
+    ...                context.route (the hatch) can fulfil the swap backend + algod balance reads at
+    ...                the network layer. See pytest/swap_fakes.py. This Robot case stays parked as the
+    ...                traceability anchor; the hatch is the running coverage.
     [Tags]    p0    backend    robot:skip
     No Operation
