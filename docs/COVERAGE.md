@@ -10,8 +10,9 @@ Status: ✅ written & green · 🟡 written, not yet green (needs dist/installs)
 | Onboarding | Create new wallet reaches Home | smoke | ✅ | full first-run happy path — GREEN |
 | Send | Review shows entered amount + full recipient | P0 | 🟡 | real-value assert, no funds spent |
 | Send | Send completes and shows success | P0 | ⏭️ | `funded` — spends testnet funds (KQB4→46BWX) |
-| Send | Insufficient balance is blocked | P0 | ⬜ | `send_insufficient_balance` |
-| Send | Rejected / discard returns to Home | P0 | ⬜ | `send_discard_sheet` |
+| Send | Insufficient balance is blocked | P0 | ✅ | Wave I — fund-free. Over-balance ALGO → `toast_error`, stays on amount (never reaches destination). NOT `send_insufficient_balance` (that's the ARC-59 asset-inbox screen) nor `send_fee_shortfall` (EVM confirm). |
+| Send | Discard exits the in-progress send | P0 | ✅ | Wave I — `send_close_button` → `send_discard_sheet` → `send_discard_confirm`; send flow closes. Fund-free. |
+| Send | Cancel discard keeps editing | P0 | ✅ | Wave I — `send_discard_cancel` keeps the amount screen. Fund-free. |
 | Navigation | Menu / Settings / Contacts reachable from Home | fund-free | ✅ | Wave A — 3/3 GREEN |
 | Settings | Security(vault) · Notifications · Connections · Currency · Theme · Advanced open | fund-free | ✅ | Wave B — 6/6 GREEN |
 | Accounts | Switcher opens · add-account options · create a 2nd account | fund-free | ✅ | Wave C — 3/3 GREEN |
