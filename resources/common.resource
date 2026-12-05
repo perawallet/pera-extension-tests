@@ -12,6 +12,7 @@ Resource            keywords/contacts.resource
 Resource            keywords/features.resource
 Resource            keywords/swap.resource
 Resource            keywords/settings.resource
+Resource            keywords/vault_security.resource
 Resource            keywords/assets.resource
 Resource            keywords/send.resource
 Resource            ../data/test_data.resource
