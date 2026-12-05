@@ -40,6 +40,7 @@ Status: ✅ written & green · 🟡 written, not yet green (needs dist/installs)
 | Settings | Theme selection (single-select state) | P1 | ✅ | Wave M — System default, then Dark/Light each select exactly one radio (dot-count oracle). |
 | Settings | Secondary crypto currency reveals its row | P1 | ✅ | Wave M — toggle reveals `settings_currency_crypto_item`. |
 | Settings | Node / connections breadth | P1 | ⬜ | panels open (Wave B); deeper state has no clean testID hook (theme has the dot oracle; others lack one). |
+| Navigation | Staking reachable (past age gate) · paste-link validates | P1 | ✅ | Wave Q — 2/2 GREEN, fund-free. Menu → Staking past the age-declaration gate lands on `staking-screen` (project list is backend-gated on the dev dist → error/retry state; the reach is asserted). Paste-a-link entry (WalletConnect/deeplink): an invalid link → `paste-link-error`, stays on the input (real-value guard). |
 | History | Transaction list + detail | P0 | ⏭️ | Wave N parked — doubly blocked: fresh wallet has no txns AND the dev dist's indexer is unreachable (`history_network_unavailable`). Tab + filters are green in Overview (Wave E). Needs funded wallet + reachable indexer. |
 
 **Not in this repo (the app's TS suite owns these):** `window.ethereum`/`window.pera` dApp flows,
