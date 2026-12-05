@@ -7,6 +7,7 @@ Resource            keywords/wallet.resource
 Resource            keywords/onboarding.resource
 Resource            keywords/navigation.resource
 Resource            keywords/accounts.resource
+Resource            keywords/account_options.resource
 Resource            keywords/overview.resource
 Resource            keywords/contacts.resource
 Resource            keywords/features.resource
